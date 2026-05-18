@@ -358,6 +358,173 @@ Adding more consumers improves:
 | Unacked | Delivered but not fully acknowledged |
 
 ---
+---
+
+# ⭐ Bonus Challenge — Load Balancing & Multiple Queues
+
+As part of the bonus challenge, additional RabbitMQ scenarios were implemented:
+
+- Multiple Consumers
+- Artificial processing delay
+- Load balancing
+- Multiple queue routing
+- Competing consumers
+- Queue-specific consumers
+
+---
+
+# 🍔 Food Order Queue System
+
+Additional producer and consumer services were created to simulate a food ordering platform.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| food_producer.py | Sends multiple food orders into queue |
+| food_consumer.py | Multiple consumers process orders |
+| multi_queue_producer.py | Sends messages into different queues |
+| multi_queue_consumer.py | Processes queue-specific orders |
+
+---
+
+# 🧾 food_producer.py
+
+This producer simulates restaurant orders.
+
+## Example Food Types
+
+```text
+burger
+pizza
+salad
+coke
+fries
+```
+
+## Features
+
+- Sends 100 messages
+- Random food type generation
+- High message throughput
+- Simulates real traffic load
+
+---
+
+# 👨‍🍳 food_consumer.py
+
+This consumer simulates kitchen workers processing orders.
+
+## Features
+
+- Multiple consumers
+- Consumer ID display
+- Delayed processing using:
+
+```python
+time.sleep(5)
+```
+
+- Manual acknowledgment using:
+
+```python
+ch.basic_ack()
+```
+
+## Example Output
+
+```text
+[Consumer 1] Processing order 15
+[Consumer 2] Processing order 16
+[Consumer 3] Processing order 17
+```
+
+---
+
+# 📸 Bonus — Competing Consumers
+
+RabbitMQ distributed messages automatically between multiple consumers.
+
+## Observations
+
+- Messages processed in parallel
+- Workload balanced automatically
+- Unacked messages increased during processing
+- Queue throughput improved
+
+![Bonus Load Balancing](screenshots/bonus-load-balancing.png)
+
+---
+
+# 🍕 Multiple Queue Routing
+
+Additional queues were created to simulate category-based routing.
+
+## Queues
+
+```text
+order.burger
+order.pizza
+order.coke
+order.salad
+order.fries
+```
+
+Each queue represents a different order category.
+
+---
+
+# 📸 Bonus — Multiple Queues
+
+Different queues accumulated different amounts of messages.
+
+This demonstrates queue separation and routing behavior.
+
+![Multiple Queues](screenshots/bonus-multiple-queues.png)
+
+---
+
+# 📌 Bonus Observations
+
+## Ready Messages
+
+Messages waiting inside queue.
+
+## Unacked Messages
+
+Messages currently being processed by consumers.
+
+## Competing Consumers
+
+Multiple consumers compete for messages from the same queue.
+
+## Queue Routing
+
+Different queues can represent different services or departments.
+
+Example:
+
+| Queue | Department |
+|---|---|
+| order.burger | Burger kitchen |
+| order.pizza | Pizza kitchen |
+| order.coke | Drinks station |
+
+---
+
+# 🚀 Scaling Benefits
+
+RabbitMQ allows horizontal scaling by adding more consumers.
+
+Benefits:
+
+- Faster processing
+- Better throughput
+- Distributed workload
+- Improved fault tolerance
+- Decoupled architecture
+
+---
 
 # 🧪 Practical Observations
 
